@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProStore - Sua Plataforma de Cursos e Produtos Digitais</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+
+        /* Header e Navegação */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff6b6b;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            gap: 10px;
+            margin-top: 2rem;
+        }
+
+        .search-container input {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .search-container button {
+            padding: 12px 30px;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .search-container button:hover {
+            background: #ff5252;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Filtros */
+        .filters-section {
+            background: white;
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .filters {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        /* Grid de Produtos */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-category {
+            color: #667eea;
+            font-size: 0.85rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            min-height: 2.5rem;
+        }
+
+        .product-description {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .product-rating {
+            color: #ffc107;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .product-price .original {
+            text-decoration: line-through;
+            color: #ccc;
+            font-size: 1rem;
+            margin-right: 0.5rem;
+        }
+
+        .add-btn {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .add-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Carrinho Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.4);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: auto;
+            padding: 2rem;
+            border: 1px solid #888;
+            width: 90%;
+            max-width: 500px;
+            position: fixed;
+            right: 0;
+            top: 0;
+            height: 100vh;
+            border-radius: 0;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -2px 0 10px rgba(0,0,0,0.2);
+        }
+
+        .close-modal {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .close-modal:hover {
+            color: #000;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            margin: 1rem 0;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            gap: 1rem;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-weight: bold;
+        }
+
+        .cart-item-price {
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .remove-item {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .remove-item:hover {
+            background: #ff5252;
+        }
+
+        .cart-summary {
+            border-top: 2px solid #667eea;
+            padding: 1rem 0;
+            margin-top: auto;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 0.5rem 0;
+            font-size: 1rem;
+        }
+
+        .summary-total {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #667eea;
+            border-top: 1px solid #eee;
+            padding-top: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: 0.3s;
+        }
+
+        .checkout-btn:hover {
+            opacity: 0.9;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 3rem 20px;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin: 0.5rem 0;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #667eea;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #555;
+            padding-top: 2rem;
+            margin-top: 2rem;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 1rem;
+            }
+
+            .search-container {
+                flex-direction: column;
+            }
+
+            nav {
+                gap: 1rem;
+            }
+
+            .modal-content {
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        /* Animações */
+        .fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                🛍️ ProStore
+            </div>
+            <nav>
+                <a href="#cursos">Cursos</a>
+                <a href="#ebooks">Ebooks</a>
+                <a href="#ferramentas">Ferramentas</a>
+                <a href="#templates">Templates</a>
+                <div class="cart-icon" id="cartIcon">
+                    🛒
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>🚀 Bem-vindo à ProStore</h1>
+        <p>Milhares de cursos, ebooks e ferramentas para impulsionar sua carreira</p>
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Buscar produtos...">
+            <button onclick="searchProducts()">Buscar</button>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Filtros -->
+        <section class="filters-section">
+            <div class="filters">
+                <button class="filter-btn active" onclick="filterProducts('todos')">Todos</button>
+                <button class="filter-btn" onclick="filterProducts('cursos')">Cursos</button>
+                <button class="filter-btn" onclick="filterProducts('ebooks')">Ebooks</button>
+                <button class="filter-btn" onclick="filterProducts('ferramentas')">Ferramentas</button>
+                <button class="filter-btn" onclick="filterProducts('templates')">Templates</button>
+            </div>
+        </section>
+
+        <!-- Grid de Produtos -->
+        <div class="products-grid" id="productsGrid">
+            <!-- Produtos serão carregados aqui via JavaScript -->
+        </div>
+    </div>
+
+    <!-- Carrinho Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeCart()">&times;</span>
+            <h2>🛒 Seu Carrinho</h2>
+            <div class="cart-items" id="cartItems">
+                <div class="empty-cart">Seu carrinho está vazio</div>
+            </div>
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">R$ 0,00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Desconto (10%):</span>
+                    <span id="discount">-R$ 0,00</span>
+                </div>
+                <div class="summary-row summary-total">
+                    <span>Total:</span>
+                    <span id="total">R$ 0,00</span>
+                </div>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">Ir para o Checkout</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Sobre ProStore</h3>
+                <ul>
+                    <li><a href="#">Sobre Nós</a></li>
+                    <li><a href="#">Nossa Missão</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Contato</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Categorias</h3>
+                <ul>
+                    <li><a href="#">Desenvolvimento Web</a></li>
+                    <li><a href="#">Design</a></li>
+                    <li><a href="#">Marketing Digital</a></li>
+                    <li><a href="#">Programação</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Ajuda</h3>
+                <ul>
+                    <li><a href="#">Perguntas Frequentes</a></li>
+                    <li><a href="#">Termos de Serviço</a></li>
+                    <li><a href="#">Política de Privacidade</a></li>
+                    <li><a href="#">Devoluções</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Conecte-se</h3>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 ProStore. Todos os direitos reservados. | Desenvolvido com ❤️</p>
+        </div>
+    </footer>
+
+    <script>
+        // Base de dados de produtos
+        const products = [
+            // Cursos
+            { id: 1, title: "JavaScript Completo", category: "cursos", price: 199.90, originalPrice: 299.90, description: "Aprenda JavaScript do zero ao avançado", emoji: "🎓", rating: "⭐⭐⭐⭐⭐ (1.250)" },
+            { id: 2, title: "React para Iniciantes", category: "cursos", price: 249.90, originalPrice: 399.90, description: "Domine React com projetos práticos", emoji: "⚛️", rating: "⭐⭐⭐⭐⭐ (890)" },
+            { id: 3, title: "Python para Data Science", category: "cursos", price: 299.90, originalPrice: 499.90, description: "Análise de dados com Python", emoji: "🐍", rating: "⭐⭐⭐⭐⭐ (2.100)" },
+            { id: 4, title: "Web Design Responsivo", category: "cursos", price: 179.90, originalPrice: 279.90, description: "Crie sites que se adaptam a qualquer tela", emoji: "🎨", rating: "⭐⭐⭐⭐⭐ (1.560)" },
+            { id: 5, title: "Node.js Avançado", category: "cursos", price: 279.90, originalPrice: 429.90, description: "Construa APIs poderosas com Node.js", emoji: "🖥️", rating: "⭐⭐⭐⭐⭐ (945)" },
+            { id: 6, title: "SQL e Banco de Dados", category: "cursos", price: 159.90, originalPrice: 259.90, description: "Domine bancos de dados relacionais", emoji: "💾", rating: "⭐⭐⭐⭐⭐ (1.320)" },
+            { id: 7, title: "Vue.js 3", category: "cursos", price: 229.90, originalPrice: 379.90, description: "Framework progressivo para interfaces", emoji: "💚", rating: "⭐⭐⭐⭐⭐ (756)" },
+            { id: 8, title: "TypeScript Profissional", category: "cursos", price: 189.90, originalPrice: 299.90, description: "Escreva código JavaScript mais seguro", emoji: "📘", rating: "⭐⭐⭐⭐⭐ (1.089)" },
+            
+            // Ebooks
+            { id: 9, title: "Clean Code - Guia Completo", category: "ebooks", price: 49.90, originalPrice: 79.90, description: "Escreva código limpo e profissional", emoji: "📖", rating: "⭐⭐⭐⭐⭐ (3.210)" },
+            { id: 10, title: "Algoritmos e Estruturas de Dados", category: "ebooks", price: 59.90, originalPrice: 99.90, description: "Domine as fundamentals da programação", emoji: "📚", rating: "⭐⭐⭐⭐⭐ (2.876)" },
+            { id: 11, title: "Padrões de Design", category: "ebooks", price: 44.90, originalPrice: 69.90, description: "Aprenda os 23 padrões clássicos", emoji: "🏗️", rating: "⭐⭐⭐⭐⭐ (1.543)" },
+            { id: 12, title: "Web Performance Otimizado", category: "ebooks", price: 39.90, originalPrice: 59.90, description: "Crie sites ultrarrápidos", emoji: "⚡", rating: "⭐⭐⭐⭐⭐ (892)" },
+            { id: 13, title: "Segurança em Aplicações Web", category: "ebooks", price: 54.90, originalPrice: 89.90, description: "Proteja suas aplicações de ataques", emoji: "🔒", rating: "⭐⭐⭐⭐⭐ (1.654)" },
+            { id: 14, title: "Git e Versionamento", category: "ebooks", price: 29.90, originalPrice: 49.90, description: "Controle de versão essencial", emoji: "🌳", rating: "⭐⭐⭐⭐⭐ (2.345)" },
+            { id: 15, title: "Testes Automatizados", category: "ebooks", price: 49.90, originalPrice: 79.90, description: "Escreva testes que funcionam", emoji: "✅", rating: "⭐⭐⭐⭐⭐ (1.123)" },
+            { id: 16, title: "Microserviços na Prática", category: "ebooks", price: 64.90, originalPrice: 109.90, description: "Arquitetura moderna de aplicações", emoji: "🔗", rating: "⭐⭐⭐⭐⭐ (987)" },
+            
+            // Ferramentas
+            { id: 17, title: "VS Code - Tema Completo", category: "ferramentas", price: 19.90, originalPrice: 39.90, description: "10 temas + 50 snippets para VS Code", emoji: "🎨", rating: "⭐⭐⭐⭐⭐ (5.432)" },
+            { id: 18, title: "Figma - Kit de UI", category: "ferramentas", price: 79.90, originalPrice: 149.90, description: "500+ componentes prontos para Figma", emoji: "🎭", rating: "⭐⭐⭐⭐⭐ (3.456)" },
+            { id: 19, title: "Scripts de Automação", category: "ferramentas", price: 99.90, originalPrice: 199.90, description: "100 scripts prontos para usar", emoji: "🤖", rating: "⭐⭐⭐⭐⭐ (2.198)" },
+            { id: 20, title: "API Rest Postman Collection", category: "ferramentas", price: 29.90, originalPrice: 59.90, description: "Coleção com 200+ endpoints testados", emoji: "📮", rating: "⭐⭐⭐⭐⭐ (1.876)" },
+            { id: 21, title: "Paleta de Cores Profissional", category: "ferramentas", price: 24.90, originalPrice: 49.90, description: "50 paletas de cores prontas", emoji: "🎨", rating: "⭐⭐⭐⭐⭐ (4.321)" },
+            { id: 22, title: "Documentação Markdown Template", category: "ferramentas", price: 34.90, originalPrice: 69.90, description: "Templates para documentação profissional", emoji: "📝", rating: "⭐⭐⭐⭐⭐ (2.654)" },
+            { id: 23, title: "Docker Compose Templates", category: "ferramentas", price: 44.90, originalPrice: 89.90, description: "20 configurações prontas de containers", emoji: "🐳", rating: "⭐⭐⭐⭐⭐ (1.987)" },
+            { id: 24, title: "AI Prompt Library", category: "ferramentas", price: 39.90, originalPrice: 79.90, description: "1000+ prompts otimizados para IA", emoji: "🤖", rating: "⭐⭐⭐⭐⭐ (3.765)" },
+            
+            // Templates
+            { id: 25, title: "Template E-commerce Bootstrap", category: "templates", price: 89.90, originalPrice: 179.90, description: "Loja online completa e responsiva", emoji: "🛒", rating: "⭐⭐⭐⭐⭐ (4.567)" },
+            { id: 26, title: "Dashboard Admin React", category: "templates", price: 149.90, originalPrice: 299.90, description: "Painel administrativo profissional", emoji: "📊", rating: "⭐⭐⭐⭐⭐ (3.234)" },
+            { id: 27, title: "Landing Page Conversão", category: "templates", price: 59.90, originalPrice: 119.90, description: "5 landing pages de alta conversão", emoji: "🚀", rating: "⭐⭐⭐⭐⭐ (5.678)" },
+            { id: 28, title: "Blog Template Next.js", category: "templates", price: 119.90, originalPrice: 239.90, description: "Blog moderno com SEO otimizado", emoji: "📰", rating: "⭐⭐⭐⭐⭐ (2.876)" },
+            { id: 29, title: "App Mobile React Native", category: "templates", price: 199.90, originalPrice: 399.90, description: "App starter com funcionalidades básicas", emoji: "📱", rating: "⭐⭐⭐⭐⭐ (2.145)" },
+            { id: 30, title: "Portfolio Template Vue", category: "templates", price: 49.90, originalPrice: 99.90, description: "Portfolio para freelancers e designers", emoji: "💼", rating: "⭐⭐⭐⭐⭐ (3.456)" },
+            { id: 31, title: "SaaS Starter Kit", category: "templates", price: 349.90, originalPrice: 699.90, description: "Tudo para começar um SaaS", emoji: "⚙️", rating: "⭐⭐⭐⭐⭐ (1.876)" },
+            { id: 32, title: "Chat App Template", category: "templates", price: 129.90, originalPrice: 259.90, description: "Aplicativo de chat tempo real", emoji: "💬", rating: "⭐⭐⭐⭐⭐ (2.543)" },
+        ];
+
+        let cart = [];
+        let filteredProducts = [...products];
+        let currentFilter = "todos";
+
+        // Inicializar página
+        function init() {
+            renderProducts(products);
+            setupEventListeners();
+        }
+
+        // Renderizar produtos
+        function renderProducts(productsToRender) {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+
+            if (productsToRender.length === 0) {
+                grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 2rem; color: #666;">Nenhum produto encontrado</div>';
+                return;
+            }
+
+            productsToRender.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card fade-in';
+                card.innerHTML = `
+                    <div class="product-image">${product.emoji}</div>
+                    <div class="product-info">
+                        <div class="product-category">${product.category}</div>
+                        <h3 class="product-title">${product.title}</h3>
+                        <p class="product-description">${product.description}</p>
+                        <div class="product-rating">${product.rating}</div>
+                        <div class="product-footer">
+                            <div class="product-price">
+                                <span class="original">R$ ${product.originalPrice.toFixed(2)}</span>
+                                R$ ${product.price.toFixed(2)}
+                            </div>
+                            <button class="add-btn" onclick="addToCart(${product.id})">+ Adicionar</button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Filtrar produtos
+        function filterProducts(category) {
+            currentFilter = category;
+            
+            // Atualizar buttons ativos
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            if (category === 'todos') {
+                filteredProducts = [...products];
+            } else {
+                filteredProducts = products.filter(p => p.category === category);
+            }
+
+            renderProducts(filteredProducts);
+        }
+
+        // Buscar produtos
+        function searchProducts() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            
+            if (searchTerm === '') {
+                filteredProducts = currentFilter === 'todos' 
+                    ? [...products] 
+                    : products.filter(p => p.category === currentFilter);
+            } else {
+                filteredProducts = products.filter(p => 
+                    (currentFilter === 'todos' || p.category === currentFilter) &&
+                    (p.title.toLowerCase().includes(searchTerm) || 
+                     p.description.toLowerCase().includes(searchTerm))
+                );
+            }
+
+            renderProducts(filteredProducts);
+        }
+
+        // Adicionar ao carrinho
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({
+                    ...product,
+                    quantity: 1
+                });
+            }
+
+            updateCart();
+            showNotification(`${product.title} adicionado ao carrinho!`);
+        }
+
+        // Remover do carrinho
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+        }
+
+        // Atualizar carrinho
+        function updateCart() {
+            // Atualizar contador
+            document.getElementById('cartCount').textContent = cart.length;
+
+            // Atualizar itens do carrinho
+            const cartItemsDiv = document.getElementById('cartItems');
+            
+            if (cart.length === 0) {
+                cartItemsDiv.innerHTML = '<div class="empty-cart">Seu carrinho está vazio</div>';
+            } else {
+                cartItemsDiv.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <div class="cart-item-title">${item.title}</div>
+                            <div>Qtd: ${item.quantity}</div>
+                            <div class="cart-item-price">R$ ${(item.price * item.quantity).toFixed(2)}</div>
+                        </div>
+                        <button class="remove-item" onclick="removeFromCart(${item.id})">Remover</button>
+                    </div>
+                `).join('');
+            }
+
+            // Calcular totais
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const discount = subtotal * 0.10;
+            const total = subtotal - discount;
+
+            document.getElementById('subtotal').textContent = `R$ ${subtotal.toFixed(2)}`;
+            document.getElementById('discount').textContent = `-R$ ${discount.toFixed(2)}`;
+            document.getElementById('total').textContent = `R$ ${total.toFixed(2)}`;
+        }
+
+        // Abrir carrinho
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('cartIcon').addEventListener('click', openCart);
+        });
+
+        function openCart() {
+            document.getElementById('cartModal').style.display = 'block';
+        }
+
+        function closeCart() {
+            document.getElementById('cartModal').style.display = 'none';
+        }
+
+        // Fechar carrinho ao clicar fora
+        window.onclick = function(event) {
+            const modal = document.getElementById('cartModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Checkout
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Seu carrinho está vazio!');
+                return;
+            }
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const discount = subtotal * 0.10;
+            const total = subtotal - discount;
+
+            const message = `
+🎉 COMPRA CONFIRMADA!
+
+Produtos:
+${cart.map(item => `- ${item.title} (x${item.quantity}): R$ ${(item.price * item.quantity).toFixed(2)}`).join('\n')}
+
+Subtotal: R$ ${subtotal.toFixed(2)}
+Desconto (10%): -R$ ${discount.toFixed(2)}
+TOTAL: R$ ${total.toFixed(2)}
+
+Obrigado por sua compra!
+            `;
+
+            alert(message);
+            cart = [];
+            updateCart();
+            closeCart();
+        }
+
+        // Notificação
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 80px;
+                right: 20px;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 5px;
+                z-index: 2000;
+                animation: slideIn 0.3s ease-in;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease-out forwards';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            document.getElementById('searchInput').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    searchProducts();
+                }
+            });
+        }
+
+        // Iniciar quando o DOM carregar
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    </script>
+</body>
+</html>
